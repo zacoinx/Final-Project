@@ -40,3 +40,5 @@ function keyPressed() {
         gameCharacter.jump();
     }
 }
+
+const startButton = new Button(200, 300, 100, 50, "Start Game");
