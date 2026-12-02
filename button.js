@@ -14,6 +14,7 @@ export default class Button {
   }
 
   draw () {
+    push();
     fill(0, 0, 255);
     rect(this.xPos, this.yPos, this.width, this.height, 5);
     fill(255);
