@@ -16,16 +16,28 @@ const gameState = {
 const startButton = new Button(200, 300, 100, 50, "Start Game");
 let currentGameState = gameState.intro;
 const gameCharacter = new Character(180, 400, 40, 45, 0);
-const platforms = [
-    new Platform(150, 460, 100),
-    new Platform(50, 350, 100),
-    new Platform(280, 250, 100),
-    new Platform(100, 150, 100),
-    new Platform(300, 100, 100),
-    new Platform(400, 200, 100),
-    new Platform(50, 250, 100),
+const platforms = [];
+const cameraTargetY = 190;
 
-];
+function createStartingPlatforms() {
+    return [
+        new Platform(150, 460, 100),
+        new Platform(50, 350, 100),
+        new Platform(280, 250, 100),
+        new Platform(100, 150, 100),
+        new Platform(300, 70, 100),
+        new Platform(400, 200, 100),
+        new Platform(50, 250, 100),
+    ];
+}
+
+function resetGame() {
+    gameCharacter.xPos = 180;
+    gameCharacter.yPos = 400;
+    gameCharacter.velocityY = 0;
+    platforms.splice(0, platforms.length, ...createStartingPlatforms());
+    currentGameState = gameState.active;
+}
 
 function draw() {
     background("grey");
