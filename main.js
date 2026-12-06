@@ -22,7 +22,7 @@ const platforms = [
     new Platform(100, 150, 100),
     new Platform(300, 100, 100),
     new Platform(400, 200, 100),
-    new Platform(50, 250, 100),
+    new Platform(50, 250, 100), 
 
 ];
 

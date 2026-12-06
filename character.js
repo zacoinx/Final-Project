@@ -69,14 +69,14 @@ move(platforms = []) {
   if (this.yPos > height - this.height) {
     this.yPos = height - this.height;
     this.velocityY = 0;
-  }
+  } 
 }
 
 
 
 jump() {
   if(this.velocityY === 0) { // jump if on the ground
-    this.velocityY = -16; // Jump strength
+    this.velocityY = -12; // Jump strength
   }
 }
 
