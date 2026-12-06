@@ -17,7 +17,8 @@ export default class Character {
 
 
 move(platforms = []) {
-  const previousY = this.yPos; // Store the previous y position for collision detection
+  // Remember the previous position
+  const previousY = this.yPos;
 
   if (keyIsDown(LEFT_ARROW)) {
     this.xPos -= 5;
@@ -27,12 +28,23 @@ move(platforms = []) {
     this.xPos += 5;
   }
 
+  if (keyIsDown(UP_ARROW)) {
+    this.yPos -= 5;
+  }
+
+  if (keyIsDown(DOWN_ARROW)) {
+    this.yPos += 5;
+  }
+
+  // Gravity
   this.yPos += this.velocityY;
   this.velocityY += 0.5;
 
+  // Keep character inside canvas
   this.xPos = constrain(this.xPos, 0, width - this.width);
 
-  if (this.velocityY > 0) { // collision
+  // Platform collision detection
+  if (this.velocityY > 0) {
     for (const platform of platforms) {
       const previousBottom = previousY + this.height;
       const currentBottom = this.yPos + this.height;
@@ -47,7 +59,7 @@ move(platforms = []) {
 
       if (landedOnPlatform && overlapsPlatform) {
         this.yPos = platform.y - this.height;
-        this.velocityY = -16;
+        this.velocityY = 0;
         break;
       }
     }
@@ -57,14 +69,14 @@ move(platforms = []) {
   if (this.yPos > height - this.height) {
     this.yPos = height - this.height;
     this.velocityY = 0;
-  }
+  } 
 }
 
 
 
 jump() {
   if(this.velocityY === 0) { // jump if on the ground
-    this.velocityY = -16; // Jump strength
+    this.velocityY = -12; // Jump strength
   }
 }
 
