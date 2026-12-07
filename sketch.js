@@ -7,7 +7,7 @@ function setup() {
 }
 
 function draw() {
-  background(220);
+  drawforestbackground();
 
 character.move();
   character.display();
