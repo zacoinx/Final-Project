@@ -1,6 +1,7 @@
 import Character from "./character";
 import Platform from "./Platform.js";
 import Button from "./button.js";
+import drawForestBackground from "./background.js";
 
 function setup() {
     createCanvas(500, 500);
@@ -40,7 +41,7 @@ function resetGame() {
 }
 
 function draw() {
-    background("grey");
+    drawForestBackground();
 
     platforms.forEach(platform => platform.display()); 
     gameCharacter.design();
