@@ -48,16 +48,12 @@ move(platforms = []) {
       if (landedOnPlatform && overlapsPlatform) {
         this.yPos = platform.y - this.height;
         this.velocityY = -16;
-        break;
+        return true;
       }
     }
   }
 
-  // Ground collision
-  if (this.yPos > height - this.height) {
-    this.yPos = height - this.height;
-    this.velocityY = 0;
-  }
+  return false;
 }
 
 

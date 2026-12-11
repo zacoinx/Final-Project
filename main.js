@@ -19,6 +19,7 @@ let currentGameState = gameState.intro;
 const gameCharacter = new Character(180, 400, 40, 45, 0);
 const platforms = [];
 const cameraTargetY = 190;
+let score = 0;
 
 function createStartingPlatforms() {
     return [
@@ -37,6 +38,7 @@ function resetGame() {
     gameCharacter.yPos = 400;
     gameCharacter.velocityY = 0;
     platforms.splice(0, platforms.length, ...createStartingPlatforms());
+    score = 0;
     currentGameState = gameState.active;
 }
 
@@ -47,7 +49,9 @@ function draw() {
     gameCharacter.design();
 
     if (currentGameState === gameState.active) { // Game is active
-        gameCharacter.move(platforms);
+        if (gameCharacter.move(platforms)) {
+            score += 1;
+        }
 
         if (gameCharacter.velocityY < 0 && gameCharacter.yPos < cameraTargetY) {
             const cameraShift = cameraTargetY - gameCharacter.yPos;
@@ -71,15 +75,25 @@ function draw() {
         if (gameCharacter.yPos > height) {
             currentGameState = gameState.lose;
         }
+
+        drawScore();
     }
 
     if (currentGameState === gameState.intro) {
         drawMessage("Doodle Jump", "Use the left and right arrow keys to move.");
         startButton.draw();
     } else if (currentGameState === gameState.lose) {
-        drawMessage("Game Over", "Press the button to try again.");
+        drawMessage("Game Over", `Score ${score}. Press the button to try again.`);
         startButton.draw();
     }
+}
+
+function drawScore() {
+    fill(0);
+    noStroke();
+    textAlign(LEFT, TOP);
+    textSize(20);
+    text(`Score ${score}`, 20, 20);
 }
 
 function drawMessage(title, instructions) {

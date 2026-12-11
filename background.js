@@ -1,4 +1,3 @@
-
 function drawForestBackground() {
   // Sky
   background(135, 206, 235);
@@ -15,13 +14,13 @@ function drawForestBackground() {
 
   // Forest hills
   fill(55, 145, 75);
-  ellipse(100, 390, 400, 180);
-  ellipse(400, 400, 450, 200);
+  ellipse(100, 390, 400, 300);
+  ellipse(400, 400, 450, 300);
 
   // Tree trunks
   fill(110, 65, 35);
-  rect(35, 270, 25, 200);
-  rect(435, 280, 25, 200);
+  rect(35, 270, 25, 300);
+  rect(435, 280, 25, 300);
 
   // Tree leaves
   fill(25, 120, 50);
